@@ -1,11 +1,11 @@
-FROM python:3.12-slim AS builder
+FROM python:3.13-slim AS builder
 WORKDIR /build
 COPY requirements.lock pyproject.toml ./
 COPY src ./src
 RUN pip wheel --no-cache-dir --require-hashes -r requirements.lock --wheel-dir /wheels \
     && pip wheel --no-deps . --wheel-dir /wheels
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 APP_MODE=demo
 WORKDIR /app
 COPY --from=builder /wheels /wheels
